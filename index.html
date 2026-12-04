@@ -114,28 +114,32 @@
 
   /* Calls to action */
   .cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-  .cta div { border: 1px solid var(--line); border-radius: 16px; padding: 36px; display: grid; gap: 14px; align-content: start; }
-  .cta div.lit { border-color: var(--amber); background: linear-gradient(160deg, var(--amber-soft), transparent 60%); }
+  .cta > div { border: 1px solid var(--line); border-radius: 16px; padding: 36px; display: grid; gap: 14px; align-content: start; }
+  .cta > div.lit { border-color: var(--amber); background: linear-gradient(160deg, var(--amber-soft), transparent 60%); }
   .cta h2 { font-size: 30px; }
   .cta p { color: var(--muted); }
   .button { justify-self: start; display: inline-block; margin-top: 6px; padding: 13px 20px; border-radius: 10px; background: var(--amber); color: var(--ink); font-weight: 600; text-decoration: none; }
   .button.ghost { background: transparent; color: var(--amber); border: 1px solid var(--amber); }
+  /* Venlux Room: the small-site edition, marked New */
+  .badge { display: inline-block; margin-right: 10px; padding: 4px 8px; border-radius: 6px; background: var(--amber); color: var(--ink); font: 600 11px/1 var(--font-mono); letter-spacing: 0.12em; vertical-align: 2px; }
+  .room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
+  .room .points { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* Preview: shown while the page is shared for feedback; remove with the noindex tag at launch. */
   .preview { background: var(--amber); color: var(--ink); font: 600 13px/1.4 var(--font-body); text-align: center; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); }
   footer { padding-block: 36px 56px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 900px) {
-    .hero .wrap, .step, .arch, .cta { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .hero .wrap, .step, .arch, .cta, .room { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .step:nth-child(even) .step-text { order: 0; }
     .shots, .points { grid-template-columns: minmax(0, 1fr); }
     .box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     section { padding-block: 64px; }
   }
   @media (max-width: 520px) {
-    .box { grid-template-columns: minmax(0, 1fr); }
+    .box, .room .points { grid-template-columns: minmax(0, 1fr); }
     .bar nav { display: none; }
-    .cta div { padding: 24px; }
+    .cta > div { padding: 24px; }
   }
   @media (prefers-reduced-motion: reduce) { .beams { transition: none; } }
 </style>
@@ -153,6 +157,7 @@
     <nav aria-label="Sections">
       <a href="#venue">For venues</a>
       <a href="#integrators">For integrators</a>
+      <a href="#room">Venlux Room</a>
       <a href="#features">Features</a>
     </nav>
   </div>
@@ -321,6 +326,30 @@
           <text x="260" y="288" text-anchor="middle">each floor keeps its own rooms running</text>
         </svg>
       </figure>
+    </div>
+  </section>
+
+  <section id="room">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow"><span class="badge">New</span>Venlux Room</div>
+        <h2>The same control, sized for a few rooms.</h2>
+        <p>For restaurants, offices, shops and small event spaces: up to ten rooms on one processor, all run from one touch panel. The same Venlux, without the parts a small site doesn't need.</p>
+      </div>
+      <div class="room">
+        <div class="points">
+          <div><h3>Up to ten rooms</h3><p>Each room gets its own scenes and a brightness control. Staff switch rooms with one tap, and the panel rests on your logo.</p></div>
+          <div><h3>Set up on the panel</h3><p>A step-by-step setup on the master: the site, its rooms, the devices, then each room's lights. No spreadsheet needed.</p></div>
+          <div><h3>Scenes your staff can change</h3><p>Behind a PIN, staff set the lights, save them as a scene and rename scenes and lights to suit the room.</p></div>
+          <div><h3>Zūm, keypads and DMX</h3><p>Zūm wired dimming and switching, Zūm and Cresnet keypads, and DMX color through Pharos.</p></div>
+          <div><h3>Grows into Venlux</h3><p>When the site grows, a full Venlux license opens the rest of the product. Nothing to reinstall.</p></div>
+          <div><h3>Same backbone</h3><p>The same program as Venlux: schedules, users and levels, daily backups and a commissioning snapshot.</p></div>
+        </div>
+        <figure style="margin:0">
+          <div class="panel"><img src="img/room-01-dining.jpg" alt="Venlux Room on a touch panel: the Dining Room with Lunch, Dinner, Late night and Cleaning scenes, the other rooms one tap away, and a brightness slider" width="1600" height="1000"></div>
+          <figcaption class="panel-caption">Venlux Room on a 7" touch screen · made-up demo site</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
