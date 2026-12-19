@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Venlux: lighting control for venues, on Crestron processors with Zūm wired and DMX through Pharos.">
-<meta name="robots" content="noindex, nofollow">
 <title>Venlux Lighting Control</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  /* Layout: a venue after dark. One amber light source (the Beam mark) lights the hero; below, two audiences
-     (the venue, the integrator) in their own bands, then what's in the box and one call to action each. */
+  /* Layout: a venue after dark. One amber light source (the Beam mark) lights the home hero and each page's header.
+     The home page leads to the others through cards; each page ends by pointing to the next. */
   :root {
     --ink: #0b0e13;          /* brand ink: the room with the lights down */
     --ink-raised: #12161d;
@@ -38,14 +37,9 @@
   .eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
   img { display: block; max-width: 100%; height: auto; }
 
-  /* Top bar */
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
   .lockup { display: flex; align-items: center; gap: 10px; font: 600 24px/1 var(--font-display); letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
   .lockup svg { width: 30px; height: 30px; }
   .lockup b { color: var(--amber); font-weight: 600; }
-  .bar nav { display: flex; gap: 22px; font-size: 14px; flex-wrap: wrap; justify-content: flex-end; }
-  .bar nav a { color: var(--muted); text-decoration: none; }
-  .bar nav a:hover { color: var(--text); }
 
   /* Hero: the beams' brightness follows --level, with the scene's fade time */
   .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -125,8 +119,6 @@
   .room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
   .room .points { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  /* Preview: shown while the page is shared for feedback; remove with the noindex tag at launch. */
-  .preview { background: var(--amber); color: var(--ink); font: 600 13px/1.4 var(--font-body); text-align: center; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); }
   footer { padding-block: 36px 56px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 900px) {
@@ -138,69 +130,239 @@
   }
   @media (max-width: 520px) {
     .box, .room .points { grid-template-columns: minmax(0, 1fr); }
-    .bar nav { display: none; }
     .cta > div { padding: 24px; }
   }
   @media (prefers-reduced-motion: reduce) { .beams { transition: none; } }
+
+  /* Pages: one file, one page shown at a time (#/venues, #/integrators, ...). Without JavaScript every page shows,
+     one after the other, and the menu links still jump to them. */
+  .site-bar { position: sticky; top: 0; z-index: 10; background: rgba(11, 14, 19, 0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); view-transition-name: site-bar; }
+  .site-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; padding-block: 14px; }
+  .site-nav { display: flex; gap: 4px; font-size: 14px; }
+  .site-nav a { color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+  .site-nav a:hover { color: var(--text); background: var(--ink-raised); }
+  .site-nav a[aria-current="page"] { color: var(--amber); background: var(--amber-soft); }
+  .page[hidden] { display: none; }
+  .page h1:focus { outline: none; }
+
+  /* Page header: the inner pages' own band, lit like the home hero but lower */
+  .page-head { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .page-head .beams { opacity: 0.5; }
+  .page-head .wrap { position: relative; padding-block: 44px 56px; display: grid; gap: 16px; }
+  .crumbs { font: 400 13px/1 var(--font-mono); color: var(--muted); }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--text); }
+  .page-head h1 { font-size: clamp(36px, 5vw, 60px); letter-spacing: -0.025em; max-width: 16em; }
+  .page-head .lede { margin-top: 4px; }
+  .page section { border-bottom: 0; padding-block: 64px; }
+
+  /* Cards: the home page's way into every page */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .card { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--ink-raised); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--text); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+  .card:hover { border-color: var(--amber); transform: translateY(-3px); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+  .card-media { aspect-ratio: 16 / 10; background: #050608; border-bottom: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; }
+  .card-media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .card-media svg { width: 82%; height: auto; }
+  .card-media.glow { background: linear-gradient(160deg, var(--amber-soft), transparent 70%), #050608; }
+  .card-body { padding: 22px 22px 24px; display: grid; gap: 8px; align-content: start; }
+  .card h3 { font-size: 22px; letter-spacing: -0.01em; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card .go { margin-top: 8px; font: 500 14px/1 var(--font-body); color: var(--amber); }
+  .card .go::after { content: " →"; display: inline-block; transition: transform 0.2s ease; }
+  .card:hover .go::after { transform: translateX(4px); }
+
+  /* Next page: every inner page ends by pointing on, so the site reads in order */
+  .next { border-top: 1px solid var(--line); }
+  .next .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; padding-block: 40px 56px; }
+  .next-link { flex: 1 1 340px; display: grid; gap: 6px; padding: 24px 28px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--text); transition: border-color 0.2s ease; }
+  .next-link:hover { border-color: var(--amber); }
+  .next-link h2 { font-size: 26px; }
+  .next-link h2::after { content: " →"; color: var(--amber); }
+  .next-link p { color: var(--muted); font-size: 15px; }
+  .all-link { font-size: 15px; text-decoration: none; }
+  .contact-mail { font: 600 clamp(20px, 2.6vw, 28px)/1.2 var(--font-display); text-decoration: none; }
+  .contact-mail:hover { text-decoration: underline; }
+
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  footer nav a { color: var(--muted); text-decoration: none; }
+  footer nav a:hover { color: var(--text); }
+
+  /* Page change: a short fade and rise where the browser supports view transitions; the bar stays put */
+  ::view-transition-old(root) { animation: 160ms ease both page-out; }
+  ::view-transition-new(root) { animation: 260ms ease both page-in; }
+  @keyframes page-out { to { opacity: 0; transform: translateY(-8px); } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(12px); } }
+
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-bar .wrap { flex-wrap: wrap; }
+    .site-nav { width: 100%; overflow-x: auto; margin-inline: -12px; padding-inline: 0; scrollbar-width: none; }
+    .site-nav::-webkit-scrollbar { display: none; }
+  }
+  @media (max-width: 600px) {
+    .cards { grid-template-columns: minmax(0, 1fr); }
+    .site-bar .wrap { padding-block: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+    .card, .card .go::after { transition: none; }
+    .card:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
 
-<div class="preview" role="note">Preview: a work in progress, shared for feedback. Screens are from a made-up demo site.</div>
-<header class="hero">
-  <div class="beams" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div></div>
-  <div class="wrap bar">
-    <a class="lockup" href="#top" id="top" aria-label="Venlux">
+<header class="site-bar">
+  <div class="wrap">
+    <a class="lockup" href="#/" aria-label="Venlux home">
       <svg viewBox="0 0 120 120" aria-hidden="true"><polygon fill="#f2b33d" points="60,100 16,24 36,18"/><polygon fill="#f2b33d" points="60,100 84,18 104,24"/><circle fill="#f2b33d" cx="60" cy="102" r="7"/></svg>
       <span>ven<b>lux</b></span>
     </a>
-    <nav aria-label="Sections">
-      <a href="#venue">For venues</a>
-      <a href="#integrators">For integrators</a>
-      <a href="#room">Venlux Room</a>
-      <a href="#features">Features</a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="#/venues">For venues</a>
+      <a href="#/integrators">For integrators</a>
+      <a href="#/room">Venlux Room</a>
+      <a href="#/features">Features</a>
+      <a href="#/how">How it works</a>
+      <a href="#/contact">Contact</a>
     </nav>
-  </div>
-  <div class="wrap">
-    <div>
-      <div class="eyebrow">Lighting control for venues</div>
-      <h1 style="margin-top:18px">Every room in the building, <em>one tap away.</em></h1>
-      <p class="lede">Venlux runs the lighting of a whole venue, from ballrooms and lobbies to the façade, on Crestron processors. Staff get simple room panels. You get one master for the entire site.</p>
-      <div class="scenes" role="group" aria-label="Try a scene">
-        <button type="button" data-level="0.8" data-fade="1.5" data-name="Welcome">Welcome</button>
-        <button type="button" data-level="0.55" data-fade="2" data-name="Dinner" aria-pressed="true">Dinner</button>
-        <button type="button" data-level="0.3" data-fade="3" data-name="Presentation">Presentation</button>
-        <button type="button" data-level="0" data-fade="4" data-name="Off">Off</button>
-      </div>
-      <p class="readout" id="readout" aria-live="polite">Scene: Dinner · 55% · fade 2.0 s</p>
-    </div>
-    <figure style="margin:0">
-      <div class="panel"><img src="img/22-room-screen.jpg" alt="A Venlux room panel: the room's scenes as large buttons, a brightness slider and divide/combine" width="1330" height="823"></div>
-      <figcaption class="panel-caption">A room panel, 7" touch screen · demo site</figcaption>
-    </figure>
   </div>
 </header>
 
-<div class="specs">
-  <div class="wrap">
-    <ul aria-label="What Venlux runs on">
-      <li>Crestron 4-Series processors</li>
-      <li>Zūm wired dimming and switching</li>
-      <li>DMX color and tunable white through Pharos</li>
-      <li>Touch panels, WebXPanel and the Crestron One app</li>
-      <li>One processor per floor, linked</li>
-    </ul>
-  </div>
-</div>
-
 <main>
-  <section id="venue">
+
+<!-- ============ Home ============ -->
+<div class="page" id="/" data-route="" data-title="Venlux Lighting Control">
+  <div class="hero">
+    <div class="beams" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div></div>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Lighting control for venues</div>
+        <h1 style="margin-top:18px" tabindex="-1">Every room in the building, <em>one tap away.</em></h1>
+        <p class="lede">Venlux runs the lighting of a whole venue, from ballrooms and lobbies to the façade, on Crestron processors. Staff get simple room panels. You get one master for the entire site.</p>
+        <div class="scenes" role="group" aria-label="Try a scene">
+          <button type="button" data-level="0.8" data-fade="1.5" data-name="Welcome">Welcome</button>
+          <button type="button" data-level="0.55" data-fade="2" data-name="Dinner" aria-pressed="true">Dinner</button>
+          <button type="button" data-level="0.3" data-fade="3" data-name="Presentation">Presentation</button>
+          <button type="button" data-level="0" data-fade="4" data-name="Off">Off</button>
+        </div>
+        <p class="readout" id="readout" aria-live="polite">Scene: Dinner · 55% · fade 2.0 s</p>
+      </div>
+      <figure style="margin:0">
+        <div class="panel"><img src="img/22-room-screen.jpg" alt="A Venlux room panel: the room's scenes as large buttons, a brightness slider and divide/combine" width="1330" height="823"></div>
+        <figcaption class="panel-caption">A room panel, 7" touch screen · demo site</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="specs">
+    <div class="wrap">
+      <ul aria-label="What Venlux runs on">
+        <li>Crestron 4-Series processors</li>
+        <li>Zūm wired dimming and switching</li>
+        <li>DMX color and tunable white through Pharos</li>
+        <li>Touch panels, WebXPanel and the Crestron One app</li>
+        <li>One processor per floor, linked</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
     <div class="wrap">
       <div class="head">
-        <div class="eyebrow">For the venue</div>
-        <h2>It just works, in every room.</h2>
-        <p>Your staff walk up to a panel with your logo on it, tap the scene they want, and the room changes. Nobody needs a manual.</p>
+        <div class="eyebrow">Explore Venlux</div>
+        <h2>Start where you stand.</h2>
+        <p>Run a venue, install lighting for one, or look after a few rooms: pick a card.</p>
       </div>
+      <div class="cards">
+        <a class="card" href="#/venues">
+          <div class="card-media"><img src="img/21-room-splash.jpg" alt="" width="1330" height="823" loading="lazy"></div>
+          <div class="card-body">
+            <div class="eyebrow">For the venue</div>
+            <h3>It just works, in every room.</h3>
+            <p>Branded room panels, scenes instead of switches, rooms that divide and combine.</p>
+            <span class="go">For venues</span>
+          </div>
+        </a>
+        <a class="card" href="#/integrators">
+          <div class="card-media"><img src="img/vs-02-zones.jpg" alt="" width="1400" height="868" loading="lazy"></div>
+          <div class="card-body">
+            <div class="eyebrow">For the integrator</div>
+            <h3>Deliver it faster. Leave it tidier.</h3>
+            <p>From the lighting schedule to handover in four steps, on one path.</p>
+            <span class="go">For integrators</span>
+          </div>
+        </a>
+        <a class="card" href="#/room">
+          <div class="card-media"><img src="img/room-01-dining.jpg" alt="" width="1600" height="1000" loading="lazy"></div>
+          <div class="card-body">
+            <div class="eyebrow"><span class="badge">New</span>Venlux Room</div>
+            <h3>Sized for a few rooms.</h3>
+            <p>Restaurants, offices, shops: up to ten rooms on one processor and one touch panel.</p>
+            <span class="go">Venlux Room</span>
+          </div>
+        </a>
+        <a class="card" href="#/features">
+          <div class="card-media"><img src="img/20-system.jpg" alt="" width="1568" height="704" loading="lazy"></div>
+          <div class="card-body">
+            <div class="eyebrow">What's in the box</div>
+            <h3>Everything a venue's lighting needs.</h3>
+            <p>Scenes, color, occupancy, keypads, schedules, users, integrations and backups.</p>
+            <span class="go">Features</span>
+          </div>
+        </a>
+        <a class="card" href="#/how">
+          <div class="card-media glow">
+            <svg viewBox="0 0 260 150" aria-hidden="true">
+              <rect x="90" y="10" width="80" height="34" rx="7" fill="#12161d" stroke="#f2b33d"/>
+              <line x1="112" y1="44" x2="55" y2="92" stroke="#f2b33d" stroke-width="1.5"/>
+              <line x1="148" y1="44" x2="205" y2="92" stroke="#f2b33d" stroke-width="1.5"/>
+              <rect x="15" y="92" width="80" height="34" rx="7" fill="#12161d" stroke="#3a4250"/>
+              <rect x="165" y="92" width="80" height="34" rx="7" fill="#12161d" stroke="#3a4250"/>
+              <circle cx="130" cy="27" r="5" fill="#f2b33d"/>
+              <circle cx="55" cy="109" r="4" fill="#9aa1ad"/>
+              <circle cx="205" cy="109" r="4" fill="#9aa1ad"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="eyebrow">How it's built</div>
+            <h3>A processor per floor, one site.</h3>
+            <p>Each floor runs its own rooms, and keeps running if a link drops.</p>
+            <span class="go">How it works</span>
+          </div>
+        </a>
+        <a class="card" href="#/contact">
+          <div class="card-media glow">
+            <svg viewBox="0 0 260 150" aria-hidden="true">
+              <rect x="70" y="35" width="120" height="80" rx="10" fill="#12161d" stroke="#f2b33d"/>
+              <polyline points="74,41 130,84 186,41" fill="none" stroke="#f2b33d" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="eyebrow">Get in touch</div>
+            <h3>Talk to us about a site.</h3>
+            <p>Venue owners, operators and integrators: where to start.</p>
+            <span class="go">Contact</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ For venues ============ -->
+<div class="page" id="/venues" data-route="venues" data-title="For venues · Venlux">
+  <div class="page-head">
+    <div class="beams" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#/">Home</a> / For venues</div>
+      <div class="eyebrow">For the venue</div>
+      <h1 tabindex="-1">It just works, in every room.</h1>
+      <p class="lede">Your staff walk up to a panel with your logo on it, tap the scene they want, and the room changes. Nobody needs a manual.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
       <div class="shots">
         <figure class="shot" style="margin:0">
           <img src="img/21-room-splash.jpg" alt="Room panel at rest: the venue's logo, the time and the room name" width="1330" height="823" loading="lazy">
@@ -225,14 +387,27 @@
       </div>
     </div>
   </section>
-
-  <section id="integrators">
+  <nav class="next" aria-label="Next page">
     <div class="wrap">
-      <div class="head">
-        <div class="eyebrow">For the integrator</div>
-        <h2>Deliver it faster. Leave it tidier.</h2>
-        <p>Venlux turns the lighting schedule you already have into a working system, with every step from drawings to commissioning on one path.</p>
-      </div>
+      <a class="next-link" href="#/integrators"><span class="eyebrow">Next</span><h2>For integrators</h2><p>How Venlux gets from the drawings to a commissioned site.</p></a>
+      <a class="all-link" href="#/">All pages</a>
+    </div>
+  </nav>
+</div>
+
+<!-- ============ For integrators ============ -->
+<div class="page" id="/integrators" data-route="integrators" data-title="For integrators · Venlux">
+  <div class="page-head">
+    <div class="beams" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#/">Home</a> / For integrators</div>
+      <div class="eyebrow">For the integrator</div>
+      <h1 tabindex="-1">Deliver it faster. Leave it tidier.</h1>
+      <p class="lede">Venlux turns the lighting schedule you already have into a working system, with every step from drawings to commissioning on one path.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
       <div class="steps">
         <div class="step">
           <div class="step-text">
@@ -289,12 +464,98 @@
       </div>
     </div>
   </section>
+  <nav class="next" aria-label="Next page">
+    <div class="wrap">
+      <a class="next-link" href="#/room"><span class="eyebrow">Next</span><h2>Venlux Room</h2><p>The same control, sized for a few rooms.</p></a>
+      <a class="all-link" href="#/">All pages</a>
+    </div>
+  </nav>
+</div>
 
-  <section id="how">
+<!-- ============ Venlux Room ============ -->
+<div class="page" id="/room" data-route="room" data-title="Venlux Room · Venlux">
+  <div class="page-head">
+    <div class="beams" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#/">Home</a> / Venlux Room</div>
+      <div class="eyebrow"><span class="badge">New</span>Venlux Room</div>
+      <h1 tabindex="-1">The same control, sized for a few rooms.</h1>
+      <p class="lede">For restaurants, offices, shops and small event spaces: up to ten rooms on one processor, all run from one touch panel. The same Venlux, without the parts a small site doesn't need.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="room">
+        <div class="points">
+          <div><h3>Up to ten rooms</h3><p>Each room gets its own scenes and a brightness control. Staff switch rooms with one tap, and the panel rests on your logo.</p></div>
+          <div><h3>Set up on the panel</h3><p>A step-by-step setup on the master: the site, its rooms, the devices, then each room's lights. No spreadsheet needed.</p></div>
+          <div><h3>Scenes your staff can change</h3><p>Behind a PIN, staff set the lights, save them as a scene and rename scenes and lights to suit the room.</p></div>
+          <div><h3>Zūm, keypads and DMX</h3><p>Zūm wired dimming and switching, Zūm and Cresnet keypads, and DMX color through Pharos.</p></div>
+          <div><h3>Grows into Venlux</h3><p>When the site grows, a full Venlux license opens the rest of the product. Nothing to reinstall.</p></div>
+          <div><h3>Same backbone</h3><p>The same program as Venlux: schedules, users and levels, daily backups and a commissioning snapshot.</p></div>
+        </div>
+        <figure style="margin:0">
+          <div class="panel"><img src="img/room-01-dining.jpg" alt="Venlux Room on a touch panel: the Dining Room with Lunch, Dinner, Late night and Cleaning scenes, the other rooms one tap away, and a brightness slider" width="1600" height="1000" loading="lazy"></div>
+          <figcaption class="panel-caption">Venlux Room on a 7" touch screen · made-up demo site</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <nav class="next" aria-label="Next page">
+    <div class="wrap">
+      <a class="next-link" href="#/features"><span class="eyebrow">Next</span><h2>Features</h2><p>Everything in the box, from scenes and color to schedules and backups.</p></a>
+      <a class="all-link" href="#/">All pages</a>
+    </div>
+  </nav>
+</div>
+
+<!-- ============ Features ============ -->
+<div class="page" id="/features" data-route="features" data-title="Features · Venlux">
+  <div class="page-head">
+    <div class="beams" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#/">Home</a> / Features</div>
+      <div class="eyebrow">What's in the box</div>
+      <h1 tabindex="-1">Everything a venue's lighting needs.</h1>
+      <p class="lede">One program on every processor, one panel file for every site.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="box">
+        <div><h3>Zones and scenes</h3><p>Hundreds of zones grouped into areas and rooms, with room scenes, area presets and site-wide scenes.</p></div>
+        <div><h3>Color and white</h3><p>DMX fixtures through Pharos controllers: full color, color plus white and tunable white.</p></div>
+        <div><h3>Occupancy</h3><p>Sensors and timeouts per room, run by the Zūm devices themselves or by Venlux.</p></div>
+        <div><h3>Keypads</h3><p>Zūm and Cresnet keypads with drawn layouts, button actions and lit buttons.</p></div>
+        <div><h3>Schedules</h3><p>By time, sunrise or sunset, with event days and holidays on a site calendar.</p></div>
+        <div><h3>Users and access</h3><p>Administrator, technician and user levels, PINs on touch panels, an activity log.</p></div>
+        <div><h3>Integrations</h3><p>Other control systems can recall scenes and read status, with their own scoped keys.</p></div>
+        <div><h3>Backups</h3><p>Daily copies on every processor and a commissioning snapshot that never rotates out.</p></div>
+      </div>
+    </div>
+  </section>
+  <nav class="next" aria-label="Next page">
+    <div class="wrap">
+      <a class="next-link" href="#/how"><span class="eyebrow">Next</span><h2>How it works</h2><p>A processor per floor, one site.</p></a>
+      <a class="all-link" href="#/">All pages</a>
+    </div>
+  </nav>
+</div>
+
+<!-- ============ How it works ============ -->
+<div class="page" id="/how" data-route="how" data-title="How it works · Venlux">
+  <div class="page-head">
+    <div class="beams" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#/">Home</a> / How it works</div>
+      <div class="eyebrow">How it's built</div>
+      <h1 tabindex="-1">A processor per floor, one site.</h1>
+      <p class="lede">Every floor drives its own lighting. The primary keeps the site together.</p>
+    </div>
+  </div>
+  <section>
     <div class="wrap arch">
       <div>
-        <div class="eyebrow">How it's built</div>
-        <h2 style="font-size:clamp(28px,3.4vw,40px);margin-top:14px">A processor per floor, one site.</h2>
         <ul>
           <li>The primary holds the shared site: scenes, schedules, users.</li>
           <li>Every processor drives its own floor's Zūm devices and Pharos controllers.</li>
@@ -328,73 +589,66 @@
       </figure>
     </div>
   </section>
-
-  <section id="room">
+  <nav class="next" aria-label="Next page">
     <div class="wrap">
-      <div class="head">
-        <div class="eyebrow"><span class="badge">New</span>Venlux Room</div>
-        <h2>The same control, sized for a few rooms.</h2>
-        <p>For restaurants, offices, shops and small event spaces: up to ten rooms on one processor, all run from one touch panel. The same Venlux, without the parts a small site doesn't need.</p>
-      </div>
-      <div class="room">
-        <div class="points">
-          <div><h3>Up to ten rooms</h3><p>Each room gets its own scenes and a brightness control. Staff switch rooms with one tap, and the panel rests on your logo.</p></div>
-          <div><h3>Set up on the panel</h3><p>A step-by-step setup on the master: the site, its rooms, the devices, then each room's lights. No spreadsheet needed.</p></div>
-          <div><h3>Scenes your staff can change</h3><p>Behind a PIN, staff set the lights, save them as a scene and rename scenes and lights to suit the room.</p></div>
-          <div><h3>Zūm, keypads and DMX</h3><p>Zūm wired dimming and switching, Zūm and Cresnet keypads, and DMX color through Pharos.</p></div>
-          <div><h3>Grows into Venlux</h3><p>When the site grows, a full Venlux license opens the rest of the product. Nothing to reinstall.</p></div>
-          <div><h3>Same backbone</h3><p>The same program as Venlux: schedules, users and levels, daily backups and a commissioning snapshot.</p></div>
-        </div>
-        <figure style="margin:0">
-          <div class="panel"><img src="img/room-01-dining.jpg" alt="Venlux Room on a touch panel: the Dining Room with Lunch, Dinner, Late night and Cleaning scenes, the other rooms one tap away, and a brightness slider" width="1600" height="1000"></div>
-          <figcaption class="panel-caption">Venlux Room on a 7" touch screen · made-up demo site</figcaption>
-        </figure>
-      </div>
+      <a class="next-link" href="#/contact"><span class="eyebrow">Next</span><h2>Contact</h2><p>Where venue owners and integrators start.</p></a>
+      <a class="all-link" href="#/">All pages</a>
     </div>
-  </section>
+  </nav>
+</div>
 
-  <section id="features">
+<!-- ============ Contact ============ -->
+<div class="page" id="/contact" data-route="contact" data-title="Contact · Venlux">
+  <div class="page-head">
+    <div class="beams" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div></div>
     <div class="wrap">
-      <div class="head">
-        <div class="eyebrow">What's in the box</div>
-        <h2>Everything a venue's lighting needs.</h2>
-      </div>
-      <div class="box">
-        <div><h3>Zones and scenes</h3><p>Hundreds of zones grouped into areas and rooms, with room scenes, area presets and site-wide scenes.</p></div>
-        <div><h3>Color and white</h3><p>DMX fixtures through Pharos controllers: full color, color plus white and tunable white.</p></div>
-        <div><h3>Occupancy</h3><p>Sensors and timeouts per room, run by the Zūm devices themselves or by Venlux.</p></div>
-        <div><h3>Keypads</h3><p>Zūm and Cresnet keypads with drawn layouts, button actions and lit buttons.</p></div>
-        <div><h3>Schedules</h3><p>By time, sunrise or sunset, with event days and holidays on a site calendar.</p></div>
-        <div><h3>Users and access</h3><p>Administrator, technician and user levels, PINs on touch panels, an activity log.</p></div>
-        <div><h3>Integrations</h3><p>Other control systems can recall scenes and read status, with their own scoped keys.</p></div>
-        <div><h3>Backups</h3><p>Daily copies on every processor and a commissioning snapshot that never rotates out.</p></div>
-      </div>
+      <div class="crumbs"><a href="#/">Home</a> / Contact</div>
+      <div class="eyebrow">Get in touch</div>
+      <h1 tabindex="-1">Talk to us about a site.</h1>
+      <p class="lede">Questions about Venlux, a demo, or a job you're quoting: write to us.</p>
+      <a class="contact-mail" href="mailto:sales@venluxlighting.com">sales@venluxlighting.com</a>
     </div>
-  </section>
-
-  <section id="contact" style="border-bottom:0">
+  </div>
+  <section>
     <div class="wrap cta">
       <div class="lit">
         <div class="eyebrow">Venue owners and operators</div>
         <h2>Ask your integrator about Venlux.</h2>
-        <p>Venlux is installed and supported by lighting and AV integrators who know your building.</p>
+        <p>Venlux is installed and supported by lighting and AV integrators who know your building. Don't have one yet? Write to us and we'll point you to one.</p>
+        <a class="button" href="mailto:sales@venluxlighting.com?subject=Venlux%20for%20our%20venue">Email us</a>
       </div>
       <div>
         <div class="eyebrow">Integrators</div>
         <h2>See the screens you'd use on a job.</h2>
         <p>Every screen from the office to handover, from a demo site, in the installer guide.</p>
-        <a class="button ghost" href="https://integrated-logic-solutions.github.io/venlux-guide/">Open the installer guide</a>
+        <a class="button ghost" href="/venlux-guide/">Open the installer guide</a>
       </div>
     </div>
   </section>
+  <nav class="next" aria-label="Next page">
+    <div class="wrap">
+      <a class="next-link" href="#/"><span class="eyebrow">Back to the start</span><h2>Home</h2><p>All of Venlux, one card at a time.</p></a>
+    </div>
+  </nav>
+</div>
+
 </main>
 
 <footer class="wrap">
   <span>Venlux · Integrated Logic Solutions</span>
+  <nav aria-label="Footer">
+    <a href="#/venues">Venues</a>
+    <a href="#/integrators">Integrators</a>
+    <a href="#/room">Venlux Room</a>
+    <a href="#/features">Features</a>
+    <a href="#/how">How it works</a>
+    <a href="#/contact">Contact</a>
+  </nav>
   <span>Screens are from a made-up demo site. Crestron, Zūm and Pharos are trademarks of their owners.</span>
 </footer>
 
 <script>
+  // Hero scene buttons: the home page's light level follows the chosen scene.
   const root = document.documentElement;
   const readout = document.getElementById('readout');
   for (const button of document.querySelectorAll('.scenes button')) {
@@ -407,6 +661,53 @@
       readout.textContent = 'Scene: ' + button.dataset.name + ' · ' + Math.round(level * 100) + '% · fade ' + fade.toFixed(1) + ' s';
     });
   }
+
+  // Pages: #/venues shows the venues page, and so on. Each page has its own address, title and history entry, so
+  // links can be shared and Back/Forward work. Old one-page anchors (#venue, #features, ...) still land on their page.
+  const pages = [...document.querySelectorAll('.page[data-route]')];
+  const navLinks = [...document.querySelectorAll('.site-nav a, footer nav a')];
+  const oldAnchors = { venue: 'venues', integrators: 'integrators', room: 'room', features: 'features', how: 'how', contact: 'contact', top: '' };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function currentRoute() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (hash in oldAnchors) {
+      history.replaceState(null, '', '#/' + oldAnchors[hash]);
+      return oldAnchors[hash];
+    }
+    const route = hash.replace(/^\/+|\/+$/g, '');
+    return pages.some((p) => p.dataset.route === route) ? route : '';
+  }
+
+  function show(route, moveFocus) {
+    for (const page of pages) page.hidden = page.dataset.route !== route;
+    for (const link of navLinks) {
+      if (link.getAttribute('href') === '#/' + route) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    const page = pages.find((p) => p.dataset.route === route);
+    document.title = page.dataset.title;
+    window.scrollTo(0, 0);
+    // Screen readers start at the new page's heading, as they would after a real page load.
+    if (moveFocus) page.querySelector('h1')?.focus({ preventScroll: true });
+  }
+
+  let firstLoad = true;
+  function render() {
+    const route = currentRoute();
+    const moveFocus = !firstLoad;
+    if (!firstLoad && document.startViewTransition && !reduceMotion.matches) {
+      document.startViewTransition(() => show(route, moveFocus));
+    } else {
+      show(route, moveFocus);
+    }
+    firstLoad = false;
+  }
+
+  window.addEventListener('hashchange', render);
+  render();
+  // A shared link (#/contact) makes the browser jump to that page's anchor once loaded; start at the top instead.
+  if (location.hash) window.addEventListener('load', () => window.scrollTo(0, 0), { once: true });
 </script>
 
 </body>
