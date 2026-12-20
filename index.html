@@ -98,6 +98,38 @@
   .readout { margin-top: 12px; font: 400 13px/1.4 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
   .panel { background: #050608; border: 1px solid var(--line); border-radius: 22px; padding: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
   .panel img { border-radius: 10px; }
+  /* Hero room panel: a working copy of the real room screen (1280 × 800, TSW-770). Every size is in cqw of the
+     screen's width, so it scales as one picture: 1cqw = 12.8 px on the panel. */
+  .rp { container-type: inline-size; position: relative; aspect-ratio: 16 / 10; background: #141519; color: #e6e7ea; border-radius: 10px; overflow: hidden; font-family: var(--font-body); user-select: none; -webkit-user-select: none; }
+  .rp button { font-family: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .rp button:focus-visible, .rp input:focus-visible { outline: 0.25cqw solid var(--amber); outline-offset: 0.2cqw; }
+  .rp-title { position: absolute; left: 2.5cqw; top: 2.2cqw; }
+  .rp-title b { display: block; font-weight: 500; font-size: 2.65cqw; line-height: 1.1; letter-spacing: -0.01em; }
+  .rp-title span { display: block; margin-top: 0.35cqw; font-size: 1.33cqw; color: #d6c95e; }
+  .rp-rooms { position: absolute; right: 10.6cqw; top: 2cqw; height: 5cqw; display: flex; align-items: center; gap: 0.2cqw; padding: 0 0.6cqw; background: #1f2024; border-radius: 2.5cqw; }
+  .rp-rooms button { height: 4cqw; padding: 0 1.55cqw; border: 0; border-radius: 2cqw; background: none; font-size: 1.25cqw; white-space: nowrap; color: #d9dadd; }
+  .rp-rooms button[aria-pressed="true"] { background: #2b2e33; color: #d6c95e; }
+  .rp-clock { position: absolute; right: 2.5cqw; top: 3.55cqw; font-size: 1.75cqw; color: #8f939b; font-variant-numeric: tabular-nums; }
+  .rp-scene { position: absolute; width: 20.2cqw; height: 10.15cqw; padding: 2.4cqw 1.8cqw 1.5cqw; border-radius: 1.25cqw; border: 0.12cqw solid #34363b; background: #1f2024; text-align: left; display: flex; flex-direction: column; justify-content: space-between; transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.12s ease; }
+  .rp-scene b { font-weight: 500; font-size: 2.05cqw; line-height: 1; }
+  .rp-scene small { font-size: 1.15cqw; color: #9a9ea6; }
+  .rp-scene:hover { border-color: #4a4d54; }
+  .rp-scene:active { transform: scale(0.97); }
+  .rp-scene[aria-pressed="true"] { background: #35352b; border-color: #d6c95e; color: #d6c95e; }
+  .rp-scene.off { background: #111214; }
+  .rp-bar { position: absolute; left: 2.5cqw; right: 2.5cqw; top: 54.05cqw; height: 6.25cqw; background: #1f2024; border-radius: 1.25cqw; display: flex; align-items: center; gap: 1.6cqw; padding: 0 1.6cqw; }
+  .rp-sun { width: 1.6cqw; height: 1.6cqw; color: #9a9ea6; flex: none; }
+  .rp-bar input[type="range"] { flex: 1; margin: 0; height: 3.4cqw; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; --fill: 56%; }
+  .rp-bar input[type="range"]::-webkit-slider-runnable-track { height: 0.95cqw; border-radius: 0.5cqw; background: linear-gradient(to right, #d6c95e var(--fill), #2b2e33 var(--fill)); }
+  .rp-bar input[type="range"]::-moz-range-track { height: 0.95cqw; border-radius: 0.5cqw; background: linear-gradient(to right, #d6c95e var(--fill), #2b2e33 var(--fill)); }
+  .rp-bar input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 3.1cqw; height: 3.1cqw; margin-top: -1.075cqw; border-radius: 50%; background: #e4e5e9; border: 0.25cqw solid #141519; }
+  .rp-bar input[type="range"]::-moz-range-thumb { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: #e4e5e9; border: 0.25cqw solid #141519; }
+  .rp-pct { width: 5.2cqw; font-size: 1.75cqw; font-variant-numeric: tabular-nums; }
+  .rp-pill { height: 4.7cqw; padding: 0 2cqw; border-radius: 2.35cqw; border: 0; background: #2b2e33; font-size: 1.4cqw; white-space: nowrap; transition: background 0.2s ease; }
+  .rp-pill:hover { background: #34373d; }
+  .rp-pill[aria-pressed="true"] { background: #35352b; color: #d6c95e; }
+  .rp-note { position: absolute; left: 50%; top: 44cqw; transform: translate(-50%, 0.8cqw); max-width: 70%; padding: 1.1cqw 2cqw; border-radius: 1cqw; background: #2b2e33; font-size: 1.5cqw; line-height: 1.35; text-align: center; color: #e6e7ea; box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+  .rp-note.show { opacity: 1; transform: translate(-50%, 0); }
   .panel-caption { margin-top: 10px; font: 400 12px/1.4 var(--font-mono); color: var(--muted); text-align: center; }
 
   /* Spec strip: what it runs on */
@@ -173,7 +205,7 @@
     .box, .room .points { grid-template-columns: minmax(0, 1fr); }
     .cta > div { padding: 24px; }
   }
-  @media (prefers-reduced-motion: reduce) { .beams { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .beams { transition: none; } .rp-scene, .rp-note, .rp-pill { transition: none; } }
 
   /* Pages: one file, one page shown at a time (#/venues, #/integrators, ...). Without JavaScript every page shows,
      one after the other, and the menu links still jump to them. */
@@ -287,11 +319,36 @@
           <button type="button" data-level="0.3" data-fade="3" data-name="Presentation">Presentation</button>
           <button type="button" data-level="0" data-fade="4" data-name="Off">Off</button>
         </div>
-        <p class="readout" id="readout" aria-live="polite">Scene: Dinner · 55% · fade 2.0 s</p>
+        <p class="readout" id="readout" aria-live="polite">Ballroom W1 · Dinner · 55% · fade 2.0 s</p>
       </div>
       <figure style="margin:0">
-        <div class="panel"><img src="img/22-room-screen.jpg" alt="A Venlux room panel: the room's scenes as large buttons, a brightness slider and divide/combine" width="1330" height="823"></div>
-        <figcaption class="panel-caption">A room panel, 7" touch screen · demo site</figcaption>
+        <div class="panel">
+          <div class="rp" id="room-panel" role="group" aria-label="Try a Venlux room panel">
+            <div class="rp-title" aria-live="polite"><b id="rp-room">Ballroom W1</b><span id="rp-scene-name">Dinner</span></div>
+            <div class="rp-rooms" role="group" aria-label="Rooms">
+              <button type="button" data-room="grand">Grand Hall</button>
+              <button type="button" data-room="w1" aria-pressed="true">Ballroom W1</button>
+              <button type="button" data-room="w2">Ballroom W2</button>
+              <button type="button" data-room="west">West Ballrooms · whole area</button>
+            </div>
+            <div class="rp-clock" id="rp-clock">8:40 AM</div>
+            <button type="button" class="rp-scene" data-scene="Welcome" style="left:7.55cqw;top:19.7cqw"><b>Welcome</b><small>Scene 1</small></button>
+            <button type="button" class="rp-scene" data-scene="Dinner" aria-pressed="true" style="left:29.1cqw;top:19.7cqw"><b>Dinner</b><small>Scene 2</small></button>
+            <button type="button" class="rp-scene" data-scene="Presentation" style="left:50.65cqw;top:19.7cqw"><b>Presentation</b><small>Scene 3</small></button>
+            <button type="button" class="rp-scene" data-scene="Dance" style="left:72.2cqw;top:19.7cqw"><b>Dance</b><small>Scene 4</small></button>
+            <button type="button" class="rp-scene" data-scene="All on" style="left:29.1cqw;top:42.1cqw"><b>All on</b><small>Full</small></button>
+            <button type="button" class="rp-scene off" data-scene="Off" style="left:50.65cqw;top:42.1cqw"><b>Off</b><small>All off</small></button>
+            <div class="rp-bar">
+              <svg class="rp-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg>
+              <input type="range" id="rp-level" min="0" max="100" value="55" aria-label="Brightness">
+              <span class="rp-pct" id="rp-pct">55%</span>
+              <button type="button" class="rp-pill" id="rp-combine" aria-pressed="false">Divide / combine</button>
+              <button type="button" class="rp-pill" id="rp-adjust">🔒 Adjust</button>
+            </div>
+            <div class="rp-note" id="rp-note" role="status"></div>
+          </div>
+        </div>
+        <figcaption class="panel-caption">A room panel, 7" touch screen · demo site · try it: tap a scene or a room, drag the brightness</figcaption>
       </figure>
     </div>
   </div>
@@ -690,19 +747,117 @@
 </footer>
 
 <script>
-  // Hero scene buttons: the home page's light level follows the chosen scene.
+  // Hero room panel and scene buttons. Each demo room keeps its own scene and brightness; the page's light beams,
+  // the readout and the buttons beside the headline follow the room shown on the panel. Brightness scales the scene,
+  // as on a real room panel. Nothing here talks to a processor: it is a picture that responds.
   const root = document.documentElement;
   const readout = document.getElementById('readout');
-  for (const button of document.querySelectorAll('.scenes button')) {
-    button.addEventListener('click', () => {
-      for (const other of document.querySelectorAll('.scenes button')) other.setAttribute('aria-pressed', String(other === button));
-      const level = Number(button.dataset.level);
-      const fade = Number(button.dataset.fade);
-      root.style.setProperty('--fade', fade + 's');
-      root.style.setProperty('--level', String(level));
-      readout.textContent = 'Scene: ' + button.dataset.name + ' · ' + Math.round(level * 100) + '% · fade ' + fade.toFixed(1) + ' s';
+  const panel = document.getElementById('room-panel');
+  const reduceMotionHero = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const SCENES = {
+    Welcome: { level: 80, fade: 1.5 },
+    Dinner: { level: 55, fade: 2 },
+    Presentation: { level: 30, fade: 3 },
+    Dance: { level: 40, fade: 1 },
+    'All on': { level: 100, fade: 1 },
+    Off: { level: 0, fade: 4 }
+  };
+  const ROOMS = {
+    grand: { name: 'Grand Hall', scene: 'Welcome', level: 80 },
+    w1: { name: 'Ballroom W1', scene: 'Dinner', level: 55 },
+    w2: { name: 'Ballroom W2', scene: 'Presentation', level: 30 },
+    west: { name: 'West Ballrooms', scene: 'Dinner', level: 55 }
+  };
+  let roomId = 'w1';
+  let shown = 55; // the level the panel's slider and percentage show right now
+  let animation = 0;
+  let noteTimer = 0;
+  const el = (id) => document.getElementById(id);
+  const slider = el('rp-level');
+
+  function showLevel(value) {
+    shown = value;
+    const v = Math.round(value);
+    slider.value = String(v);
+    slider.style.setProperty('--fill', v + '%');
+    el('rp-pct').textContent = v + '%';
+  }
+
+  // The percentage and slider glide to the new level over the scene's fade, like the beams.
+  function glideTo(target, seconds) {
+    cancelAnimationFrame(animation);
+    if (reduceMotionHero.matches || seconds <= 0) return showLevel(target);
+    const from = shown;
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / (seconds * 1000));
+      showLevel(from + (target - from) * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) animation = requestAnimationFrame(step);
+    };
+    animation = requestAnimationFrame(step);
+  }
+
+  function renderPanel(fade, adjusted) {
+    const room = ROOMS[roomId];
+    el('rp-room').textContent = room.name;
+    el('rp-scene-name').textContent = room.scene;
+    for (const b of panel.querySelectorAll('.rp-rooms button')) b.setAttribute('aria-pressed', String(b.dataset.room === roomId));
+    for (const b of panel.querySelectorAll('.rp-scene')) b.setAttribute('aria-pressed', String(b.dataset.scene === room.scene));
+    for (const b of document.querySelectorAll('.scenes button')) b.setAttribute('aria-pressed', String(b.dataset.name === room.scene));
+    el('rp-combine').setAttribute('aria-pressed', String(roomId === 'west'));
+    root.style.setProperty('--fade', fade + 's');
+    root.style.setProperty('--level', String(room.level / 100));
+    if (!adjusted) glideTo(room.level, fade);
+    readout.textContent = room.name + ' · ' + room.scene + ' · ' + room.level + '%' + (adjusted ? ' · brightness adjusted' : ' · fade ' + fade.toFixed(1) + ' s');
+  }
+
+  function recall(sceneName) {
+    const scene = SCENES[sceneName];
+    const room = ROOMS[roomId];
+    room.scene = sceneName;
+    room.level = scene.level;
+    // Combining the ballrooms makes them one room: the whole area's scene is theirs too.
+    if (roomId === 'west') for (const id of ['w1', 'w2']) Object.assign(ROOMS[id], { scene: sceneName, level: scene.level });
+    renderPanel(scene.fade, false);
+  }
+
+  function note(text) {
+    const n = el('rp-note');
+    n.textContent = text;
+    n.classList.add('show');
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => n.classList.remove('show'), 2600);
+  }
+
+  for (const b of panel.querySelectorAll('.rp-scene')) b.addEventListener('click', () => recall(b.dataset.scene));
+  for (const b of document.querySelectorAll('.scenes button')) b.addEventListener('click', () => recall(b.dataset.name));
+  for (const b of panel.querySelectorAll('.rp-rooms button')) {
+    b.addEventListener('click', () => {
+      if (b.dataset.room === roomId) return;
+      roomId = b.dataset.room;
+      renderPanel(1, false);
     });
   }
+  slider.addEventListener('input', () => {
+    cancelAnimationFrame(animation);
+    showLevel(Number(slider.value));
+    ROOMS[roomId].level = Number(slider.value);
+    renderPanel(0.3, true);
+  });
+  el('rp-combine').addEventListener('click', () => {
+    const combining = roomId !== 'west';
+    roomId = combining ? 'west' : 'w1';
+    renderPanel(1, false);
+    note(combining ? 'Airwall open: Ballroom W1 and W2 now act as one room.' : 'Divided: Ballroom W1 and W2 are separate rooms again.');
+  });
+  el('rp-adjust').addEventListener('click', () => note('On a real panel, Adjust opens behind the technician PIN: set the lights, then save them as a scene.'));
+
+  // The panel's clock shows the visitor's time, as a panel shows the site's.
+  const clockFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
+  const tick = () => (el('rp-clock').textContent = clockFormat.format(new Date()));
+  tick();
+  setInterval(tick, 15000);
+  showLevel(55);
 
   // Pages: #/venues shows the venues page, and so on. Each page has its own address, title and history entry, so
   // links can be shared and Back/Forward work. Old one-page anchors (#venue, #features, ...) still land on their page.
